@@ -740,6 +740,21 @@ div.contents {
 	}
 }
 
+div.contents dl.section.note {
+    max-width: var(--max_textblock_width);
+    box-sizing: border-box;
+}
+
+div.contents table.fcarm-optimization {
+    width: 100%;
+    max-width: var(--max_textblock_width);
+    table-layout: fixed;
+}
+
+div.contents table.fcarm-optimization th,
+div.contents table.fcarm-optimization td {
+    overflow-wrap: anywhere;
+}
 
 .memberdecls heading {
 	font-weight: bold;

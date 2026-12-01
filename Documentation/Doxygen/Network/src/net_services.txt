@@ -1051,12 +1051,12 @@ comments, and no line feeds.
 Compression and optimization is performed in two iterations. In a 2nd pass, further optimization is performed resulting in
 better code density.
 
-<table>
+<table class="doxtable fcarm-optimization">
   <tr>
-    <th>Group</th>
-    <th>Extension</th>
+    <th style="width:7%;">Group</th>
+    <th style="width:9%;">Extension</th>
     <th>Optimization</th>
-    <th style="width:10%;">~Optimization (disabled)</th>
+    <th style="width:25%;">~Optimization (disabled)</th>
   </tr>
   <tr>
     <td>HTML</td>
