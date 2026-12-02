@@ -195,13 +195,16 @@ Run the Example</h1>
 <p><b>Example execution</b></p>
 <p>To test the BSD Server example stand-alone, run the Windows application <em>LEDSwitch.exe</em> that is available as part of <a href="https://developer.arm.com/documentation/101407/latest/About-uVision/Installation">Keil MDK uVision</a> and is located in <code>&lt;install_dir&gt;\ARM\Utilities\LEDSWitch\Release\</code> folder, where <code>&lt;install_dir&gt;</code> refers to the Keil MDK uVision installation directory. The program runs stand-alone without installation.</p>
 <p>Type in the IP address of your development board (IPv4 and IPv6 addresses are accepted). When connected, you can control the on-board LEDs.</p>
-<blockquote class="doxtable">
+<div class="image">
+<img src="ledswitch.png" alt=""/>
+<div class="caption">
+LED Switch Application</div></div>
+    <blockquote class="doxtable">
 <p><b>Notes:</b></p><ul>
 <li>The BSD Server uses static IP address defined in <code>Net_Config_ETH_0.h</code> file. By default it is <code>#define ETH0_IP4_ADDR "192.168.0.100"</code>. You would need to change this IP address if your LAN setup operates with different IP addresses.</li>
 <li>The default port is defined in the <code>BSD_Server.c</code> file as <code>#define SOCK_PORT 1001</code>. </li>
 </ul>
 </blockquote>
-<p><img src="ledswitch.png" alt="" class="inline" title="LED Switch Application"/>     </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
