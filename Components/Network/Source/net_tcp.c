@@ -934,6 +934,7 @@ wrong_state:
       DEBUGF (TCP," Interface=%s\n",net_if->Name);
       EvrNetTCP_SetOptionInterface (socket, net_if->Id);
       tcp_s->net_if = net_if;
+      tcp_s->Type  |= TCP_TYPE_IF_BOUND;
       return (netOK);
 
     case netTCP_OptionTimeout:
@@ -2744,7 +2745,7 @@ static NET_TCP_INFO *tcp_map_socket (NET_IF_CFG *net_if, NET_FRAME *frame,
     if ((tcp_s->State == netTCP_StateLISTEN)   &&
         (tcp_s->LocPort == ntohs(tcp_hdr->DstPort))) {
       /* Check interface binding */
-      if (!tcp_s->net_if) {
+      if (!(tcp_s->Type & TCP_TYPE_IF_BOUND)) {
         /* Bind socket to the receiving interface */
         tcp_s->net_if = net_if;
       }
