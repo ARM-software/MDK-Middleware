@@ -68,8 +68,8 @@ To test the BSD Server example stand-alone, run the Windows application *LEDSwit
 
 Type in the IP address of your development board (IPv4 and IPv6 addresses are accepted). When connected, you can control the on-board LEDs.
 
+![LED Switch Application](ledswitch.png)
+
 > **Notes:**
 > - The BSD Server uses static IP address defined in `Net_Config_ETH_0.h` file. By default it is `#define ETH0_IP4_ADDR  "192.168.0.100"`. You would need to change this IP address if your LAN setup operates with different IP addresses.
 > - The default port is defined in the `BSD_Server.c` file as `#define SOCK_PORT  1001`.
-
-![LED Switch Application](ledswitch.png)
