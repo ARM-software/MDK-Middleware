@@ -469,8 +469,10 @@ static void http_server_stop (void) {
   EvrNetHTTPs_StopService ();
   for (i = 1, http_s = &httpc->Scb[0]; i <= httpc->NumSess; http_s++, i++) {
     if (http_s->State != HTTP_STATE_ERROR) {
-      if (tls_io) tls_io->close (http_s->TlsId, 0);
-      else        net_tcp_abort (http_s->Socket);
+      if (tls_io) {
+        tls_io->close (http_s->TlsId, 0);
+      }
+      net_tcp_abort (http_s->Socket);
       http_kill_session (http_s);
     }
   }
@@ -1276,7 +1278,7 @@ static void http_kill_session (NET_HTTP_INFO *http_s) {
   \param[in]   socket  TCP socket handle.
   \return      session descriptor or NULL= none.
 */
-static NET_HTTP_INFO * http_map_session (int32_t socket) {
+static NET_HTTP_INFO *http_map_session (int32_t socket) {
   NET_HTTP_INFO *http_s;
   int32_t i;
 
