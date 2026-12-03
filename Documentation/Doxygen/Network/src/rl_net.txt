@@ -2806,6 +2806,10 @@ The option \token{netTCP_OptionInterface} specifies the network interface used f
 By default, the connection is established via the default network interface. You can use this option to change the network
 interface for this socket.
 
+In addition to controlling outgoing traffic, this option also restricts incoming connections to the specified
+network interface, effectively providing interface-level filtering. Once an interface is specified, the socket
+communicates exclusively through that interface, for both outgoing and incoming traffic.
+
 Possible \ref netStatus return values:
 - \em netOK: Option successfully set.
 - \em netInvalidParameter: Invalid parameter provided.
@@ -7298,6 +7302,11 @@ netHTTPs_Stop ();
 netHTTPs_SetInterface (NET_IF_CLASS_ETH | 0);
 netHTTPs_Start ();
 \endcode
+
+\note
+With auto-start enabled, the server listens on all network interfaces before this example is executed. Therefore, if isolation
+is required from the moment the application starts, auto-start must be disabled, and all services must be started manually
+by the user application.
 */
 
 /*=======0=========1=========2=========3=========4=========5=========6=========7=========8=========9=========0=========1====*/
