@@ -7299,8 +7299,13 @@ Possible \ref netStatus return values:
 \b Code \b Example
 \code
 netHTTPs_Stop ();
-netHTTPs_SetInterface (NET_IF_CLASS_ETH | 0);
-netHTTPs_Start ();
+if (netHTTPs_SetInterface (NET_IF_CLASS_ETH | 0) == netOK) {
+  printf ("Interface bound successfully\n")
+  netHTTPs_Start ();
+}
+else {
+  printf ("Failed to bind Ethernet interface\n")
+}
 \endcode
 
 \note
