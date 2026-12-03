@@ -1666,7 +1666,6 @@ void net_tcp_process (NET_IF_CFG *net_if, NET_FRAME *frame, uint8_t ip_ver) {
       tcp_parse_opt (tcp_s, tcp_hdr);
 
       /* The connect request was accepted */
-      tcp_s->net_if   = net_if;
       tcp_s->SendUna  = net_rand32 ();
       tcp_s->SendNext = tcp_s->SendUna;
       tcp_s->SendChk  = tcp_s->SendUna;
@@ -2710,9 +2709,10 @@ static NET_TCP_INFO *tcp_map_socket (NET_IF_CFG *net_if, NET_FRAME *frame,
   }
   /* Check if there exists an already established connection */
   for (i = tcp->NumSocks, tcp_s = &tcp->Scb[0]; i > 0; tcp_s++, i--) {
-    if ((tcp_s->State   >  netTCP_StateLISTEN)         &&
-        (tcp_s->LocPort   == ntohs(tcp_hdr->DstPort))  &&
-        (tcp_s->Peer.port == ntohs(tcp_hdr->SrcPort))) {
+    if ((tcp_s->State     >  netTCP_StateLISTEN)      &&
+        (tcp_s->LocPort   == ntohs(tcp_hdr->DstPort)) &&
+        (tcp_s->Peer.port == ntohs(tcp_hdr->SrcPort)) &&
+        (tcp_s->net_if    == net_if)) {
       if (ip_ver == IP_VER4) {
         if (net_addr4_comp (IP4_FRAME(frame)->SrcAddr, tcp_s->Peer.addr)) {
           /* Connection found, return socket handle */
