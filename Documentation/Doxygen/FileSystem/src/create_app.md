@@ -108,6 +108,21 @@ Set the drive characteristics in the `FS_Config_NAND_n.h` file:
 
 ![NAND Flash Drive Configuration File](fs_config_nand_0_h.png)
 
+#### ECC Configuration Details {#nand_ecc_config}
+
+In `FS_Config_NAND_n.h`, open **ECC Configuration** and set **Algorithm** (`NANDn_SW_ECC`) based on the NAND device's
+required correction strength and where ECC is performed.
+
+| Algorithm | Value | ECC and page layout |
+| --------- | ----- | ------------------- |
+| **None** | `0` | The File System uses its built-in page layout without ECC. Select this only if the device and application permit operation without ECC. |
+| **Software 1-bit** (default) | `1` | The File System uses Hamming ECC to correct one bit per 512-byte data sector. The built-in layout alternates main and spare areas. |
+| **On-Chip** | `2` | The NAND chip performs ECC on a supported EZ NAND device. Fill in **On-Chip Layout** to match the device's main and spare areas, protected data regions, and ECC byte locations. |
+| **Hardware** | `3` | The CMSIS NAND driver performs ECC and provides ECC information. The File System selects a configuration that matches the device's ECC requirement and page geometry. |
+
+**On-Chip Layout settings apply only when Algorithm is set to On-Chip.**
+See \ref slc_ecc "Error Correction Codes (ECC)" for details on virtual pages and spare-area layout.
+
 > **Note**
 >
 > - If your microcontroller device does not have a **CMSIS-Driver** for the **NAND (API)**, you can try to develop your
