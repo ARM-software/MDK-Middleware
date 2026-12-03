@@ -3,5 +3,5 @@ function writeHeader() {
 };
 
 function writeFooter()  {
-    document.write('Generated on Wed Dec  2 2026 07:11:24 for File System Component 8.1.0. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
+    document.write('Generated on Thu Dec  3 2026 13:20:21 for File System Component 8.1.0. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
 };

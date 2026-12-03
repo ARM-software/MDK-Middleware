@@ -252,7 +252,23 @@ NAND Flash Drive</h2>
 <img src="fs_config_nand_0_h.png" alt=""/>
 <div class="caption">
 NAND Flash Drive Configuration File</div></div>
-    <blockquote class="doxtable">
+    <h3><a class="anchor" id="nand_ecc_config"></a>
+ECC Configuration Details</h3>
+<p>In <code>FS_Config_NAND_n.h</code>, open <b>ECC Configuration</b> and set <b>Algorithm</b> (<code>NANDn_SW_ECC</code>) based on the NAND device's required correction strength and where ECC is performed.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Algorithm   </th><th class="markdownTableHeadNone">Value   </th><th class="markdownTableHeadNone">ECC and page layout    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>None</b>   </td><td class="markdownTableBodyNone"><code>0</code>   </td><td class="markdownTableBodyNone">The File System uses its built-in page layout without ECC. Select this only if the device and application permit operation without ECC.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Software 1-bit</b> (default)   </td><td class="markdownTableBodyNone"><code>1</code>   </td><td class="markdownTableBodyNone">The File System uses Hamming ECC to correct one bit per 512-byte data sector. The built-in layout alternates main and spare areas.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>On-Chip</b>   </td><td class="markdownTableBodyNone"><code>2</code>   </td><td class="markdownTableBodyNone">The NAND chip performs ECC on a supported EZ NAND device. Fill in <b>On-Chip Layout</b> to match the device's main and spare areas, protected data regions, and ECC byte locations.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Hardware</b>   </td><td class="markdownTableBodyNone"><code>3</code>   </td><td class="markdownTableBodyNone">The CMSIS NAND driver performs ECC and provides ECC information. The File System selects a configuration that matches the device's ECC requirement and page geometry.   </td></tr>
+</table>
+<p><b>On-Chip Layout settings apply only when Algorithm is set to On-Chip.</b> See <a class="el" href="operation.html#slc_ecc">Error Correction Codes (ECC)</a> for details on virtual pages and spare-area layout.</p>
+<blockquote class="doxtable">
 <p><b>Note</b></p>
 <ul>
 <li>If your microcontroller device does not have a <b>CMSIS-Driver</b> for the <b>NAND (API)</b>, you can try to develop your own one based on the  <script>link_ext('CMSIS-Driver-Ref');</script> documentation.</li>

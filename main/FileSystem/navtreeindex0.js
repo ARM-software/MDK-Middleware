@@ -15,6 +15,7 @@ var NAVTREEINDEX0 =
 "create_app.html#fs_drives":[2,1],
 "create_app.html#hw_configuration":[2,3],
 "create_app.html#mc_usage":[2,1,2],
+"create_app.html#nand_ecc_config":[2,1,4,0],
 "create_app.html#nand_usage":[2,1,4],
 "create_app.html#nor_usage":[2,1,0],
 "create_app.html#ram_usage":[2,1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "group__evr__fsmcmci.html#gac3be0b8fb7458f9aaafa2c7d27cbfb02":[8,11,6,29],
 "group__evr__fsmcmci.html#gac5e67bf02e9e58ac3faad1cfcd1b65ff":[8,11,6,1],
 "group__evr__fsmcmci.html#gacc51a74629fd7f44dda828a5abe74c9d":[8,11,6,23],
-"group__evr__fsmcmci.html#gad0e1d07546b72c6b1490901fc675e104":[8,11,6,24],
-"group__evr__fsmcmci.html#gad133d6d193307966e5f8e98a133637b0":[8,11,6,20]
+"group__evr__fsmcmci.html#gad0e1d07546b72c6b1490901fc675e104":[8,11,6,24]
 };

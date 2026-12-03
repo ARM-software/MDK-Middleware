@@ -34,7 +34,9 @@ var NAVTREE =
         [ "RAM Disk Drive", "create_app.html#ram_usage", null ],
         [ "Memory Card Drive", "create_app.html#mc_usage", null ],
         [ "USB Flash Drive", "create_app.html#usb_usage", null ],
-        [ "NAND Flash Drive", "create_app.html#nand_usage", null ]
+        [ "NAND Flash Drive", "create_app.html#nand_usage", [
+          [ "ECC Configuration Details", "create_app.html#nand_ecc_config", null ]
+        ] ]
       ] ],
       [ "File System Configuration", "create_app.html#fs_configuration", null ],
       [ "Hardware Configuration", "create_app.html#hw_configuration", null ],
@@ -123,8 +125,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "File_Demo_Example.html",
-"group__evr__fsmcmci.html#gad325a4955199a83e5bc9036f8b80d425",
-"operation.html#fat_path_handling"
+"group__evr__fsmcmci.html#gad133d6d193307966e5f8e98a133637b0",
+"operation.html#fat_layout"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
