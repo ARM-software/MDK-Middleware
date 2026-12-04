@@ -11,6 +11,7 @@ var group__ws__user__api =
     [ "netHTTPs_LoginActive", "group__ws__user__api.html#gaed5c02387e7f21bbcd0114620297c08f", null ],
     [ "netHTTPs_LoginOnOff", "group__ws__user__api.html#ga5ac93846ef704cc1ade45cce9a6a8238", null ],
     [ "netHTTPs_Running", "group__ws__user__api.html#gac5af75b3945d3b6d72e2f6600ab73fb0", null ],
+    [ "netHTTPs_SetInterface", "group__ws__user__api.html#ga1076c27fa1521024e32c8f8328902c84", null ],
     [ "netHTTPs_SetPassword", "group__ws__user__api.html#ga81de241aa2a180471e6d957e5d78a0c0", null ],
     [ "netHTTPs_SetPort", "group__ws__user__api.html#ga114f3bda7e4c71c8db73a0bab1a609e5", null ],
     [ "netHTTPs_SetRootPath", "group__ws__user__api.html#ga1e765e607e56d4d8f861379bbd773a8f", null ],

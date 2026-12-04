@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"group__ws__user__api.html#gad81dac7ce74d989520bb3c0a176f4b83":[10,1,0,2,4],
+"group__ws__user__api.html#gaed5c02387e7f21bbcd0114620297c08f":[10,1,0,2,8],
 "group__ws__web__pages.html":[10,1,0,1],
 "group__ws__web__technologies.html":[10,1,0,0],
 "index.html":[],

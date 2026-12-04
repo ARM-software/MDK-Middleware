@@ -1,7 +1,7 @@
 //--- list of versions‚ ---
 const versions = {
     "General": {
-        "main": "8.4.1-dev4",
+        "main": "8.4.1-dev5",
         "latest": "8.4.0",
         "v8.3.0": "8.3.0",
         "v8.2.0": "8.2.0",
@@ -15,6 +15,7 @@ const versions = {
         "v8.0.0": "8.0.0"
     },
     "Network": {
+        "main": "8.5.0",
         "latest": "8.4.0",
         "v8.3.0": "8.3.0",
         "v8.2.0": "8.2.0",

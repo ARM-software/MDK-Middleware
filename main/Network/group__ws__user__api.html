@@ -162,6 +162,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga1e765e607e56d4d8f861379bbd773a8f" id="r_ga1e765e607e56d4d8f861379bbd773a8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__netStatusErrorCodes.html#ga5675a3b88ee02986ae15ae3bb8135551">netStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e765e607e56d4d8f861379bbd773a8f">netHTTPs_SetRootPath</a> (const char *path)</td></tr>
 <tr class="memdesc:ga1e765e607e56d4d8f861379bbd773a8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set path to the root directory on HTTP server. [<a class="el" href="group__function__categories.html#thread-safe">thread-safe</a>].  <br /></td></tr>
 <tr class="separator:ga1e765e607e56d4d8f861379bbd773a8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1076c27fa1521024e32c8f8328902c84" id="r_ga1076c27fa1521024e32c8f8328902c84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__netStatusErrorCodes.html#ga5675a3b88ee02986ae15ae3bb8135551">netStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1076c27fa1521024e32c8f8328902c84">netHTTPs_SetInterface</a> (uint32_t if_id)</td></tr>
+<tr class="memdesc:ga1076c27fa1521024e32c8f8328902c84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set network interface used by the HTTP server. [<a class="el" href="group__function__categories.html#thread-safe">thread-safe</a>].  <br /></td></tr>
+<tr class="separator:ga1076c27fa1521024e32c8f8328902c84"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga1e4122b91499d6ad7a3c46081d4fcbb9" id="r_ga1e4122b91499d6ad7a3c46081d4fcbb9"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1e4122b91499d6ad7a3c46081d4fcbb9">netHTTPs_GetUsername</a> (void)</td></tr>
 <tr class="memdesc:ga1e4122b91499d6ad7a3c46081d4fcbb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve username of the built-in user account. [<a class="el" href="group__function__categories.html#thread-safe">thread-safe</a>].  <br /></td></tr>
 <tr class="separator:ga1e4122b91499d6ad7a3c46081d4fcbb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -660,6 +663,56 @@ Functions</h2></td></tr>
 </dd></dl>
 <p>The function <b>netHTTPs_Running</b> checks whether the HTTP server is running. It returns <span class="XML-Token">true</span> if the server is up and running.</p>
 <p><b>Code</b> <b>Example</b> (see <a class="el" href="#ga114f3bda7e4c71c8db73a0bab1a609e5">netHTTPs_SetPort</a>) </p>
+
+</div>
+</div>
+<a id="ga1076c27fa1521024e32c8f8328902c84" name="ga1076c27fa1521024e32c8f8328902c84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1076c27fa1521024e32c8f8328902c84">&#9670;&#160;</a></span>netHTTPs_SetInterface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__netStatusErrorCodes.html#ga5675a3b88ee02986ae15ae3bb8135551">netStatus</a> netHTTPs_SetInterface </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>if_id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set network interface used by the HTTP server. [<a class="el" href="group__function__categories.html#thread-safe">thread-safe</a>]. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">if_id</td><td>Interface identification (class and number). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>status code that indicates the execution status of the function.</dd></dl>
+<p>The function <b>netHTTPs_SetInterface</b> configures the network interface on which the HTTP server listens for incoming connections. The HTTP server is restricted to the selected network interface. If multiple network interfaces are enabled in the application, connection requests received through any interface other than the selected one are rejected.</p>
+<p>The argument <em class="arg">if_id</em> specifies the <a class="el" href="group__netInterfaces__Common.html#interface_id">Interface Identification number</a>.</p>
+<p>Possible <a class="el" href="group__netStatusErrorCodes.html#ga5675a3b88ee02986ae15ae3bb8135551">netStatus</a> return values:</p><ul>
+<li><em>netOK:</em> Network interface successfully configured.</li>
+<li><em>netInvalidParameter:</em> Invalid <em class="arg">if_id</em> parameter provided.</li>
+<li><em>netWrongState:</em> HTTP server is running and the interface cannot be changed.</li>
+</ul>
+<p><b>Code</b> <b>Example</b> </p><div class="fragment"><div class="line"><a class="code hl_function" href="#ga3839c51b949e6a2b3c978fe045db1f0c" title="Stop the HTTP server. [thread-safe].">netHTTPs_Stop</a> ();</div>
+<div class="line"><span class="keywordflow">if</span> (<a class="code hl_function" href="#ga1076c27fa1521024e32c8f8328902c84" title="Set network interface used by the HTTP server. [thread-safe].">netHTTPs_SetInterface</a> (<a class="code hl_define" href="rl__net_8h.html#a005856112372179cbbdb9f815a563a6c" title="Interface Class.">NET_IF_CLASS_ETH</a> | 0) == <a class="code hl_enumvalue" href="rl__net_8h.html#ga5675a3b88ee02986ae15ae3bb8135551a138e73e2c0ad9ef9426ac81ef809953b" title="Operation succeeded.">netOK</a>) {</div>
+<div class="line">  printf (<span class="stringliteral">&quot;Interface bound successfully\n&quot;</span>)</div>
+<div class="line">  <a class="code hl_function" href="#ga59dfc887436030c13ecbf186c233843f" title="Start the HTTP server. [thread-safe].">netHTTPs_Start</a> ();</div>
+<div class="line">}</div>
+<div class="line">else {</div>
+<div class="line">  printf (<span class="stringliteral">&quot;Failed to bind Ethernet interface\n&quot;</span>)</div>
+<div class="line">}</div>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>With auto-start enabled, the server listens on all network interfaces before this example is executed. Therefore, if isolation is required from the moment the application starts, auto-start must be disabled, and all services must be started manually by the user application. </dd></dl>
 
 </div>
 </div>

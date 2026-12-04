@@ -3,5 +3,5 @@ function writeHeader() {
 };
 
 function writeFooter()  {
-    document.write('Generated on Thu Dec  3 2026 13:20:22 for USB Component 8.0.3. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
+    document.write('Generated on Fri Dec  4 2026 09:08:56 for USB Component 8.0.3. Copyright &copy; 2026 Arm Limited (or its affiliates). All rights reserved.');
 };

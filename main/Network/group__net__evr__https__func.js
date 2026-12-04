@@ -28,6 +28,7 @@ var group__net__evr__https__func =
     [ "EvrNetHTTPs_SendFile", "group__net__evr__https__func.html#ga4e8c0a04b8e08fc432828c08687ec369", null ],
     [ "EvrNetHTTPs_SessionOpen", "group__net__evr__https__func.html#gad057b02e874c24a9d337421df7588da0", null ],
     [ "EvrNetHTTPs_SetCookie", "group__net__evr__https__func.html#gaa0232c278afdffb7f3c87684124b10fc", null ],
+    [ "EvrNetHTTPs_SetInterface", "group__net__evr__https__func.html#gaa984016ebfea8e9ca304b43b4e36375d", null ],
     [ "EvrNetHTTPs_SetPassword", "group__net__evr__https__func.html#gac4ee8f511339dc87c03bdb64a39592e0", null ],
     [ "EvrNetHTTPs_SetRootPath", "group__net__evr__https__func.html#gab3f7ee1c075c982fd384fbaf58bf355d", null ],
     [ "EvrNetHTTPs_SetUsername", "group__net__evr__https__func.html#gaf548e7e0b3c34845cab426f86139f509", null ],
