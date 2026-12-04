@@ -2806,6 +2806,10 @@ The option \token{netTCP_OptionInterface} specifies the network interface used f
 By default, the connection is established via the default network interface. You can use this option to change the network
 interface for this socket.
 
+In addition to controlling outgoing traffic, this option also restricts incoming connections to the specified
+network interface, effectively providing interface-level filtering. Once an interface is specified, the socket
+communicates exclusively through that interface, for both outgoing and incoming traffic.
+
 Possible \ref netStatus return values:
 - \em netOK: Option successfully set.
 - \em netInvalidParameter: Invalid parameter provided.
@@ -7275,6 +7279,39 @@ netHTTPs_Stop ();
 netHTTPs_SetRootPath ("/Web/Update");
 netHTTPs_Start ();
 \endcode
+*/
+
+/*=======0=========1=========2=========3=========4=========5=========6=========7=========8=========9=========0=========1====*/
+/**
+\fn netStatus netHTTPs_SetInterface (uint32_t if_id)
+\details
+The function \b netHTTPs_SetInterface configures the network interface on which the HTTP server listens for incoming connections.
+The HTTP server is restricted to the selected network interface. If multiple network interfaces are enabled in the application,
+connection requests received through any interface other than the selected one are rejected.
+
+The argument \a if_id specifies the \ref interface_id "Interface Identification number".
+
+Possible \ref netStatus return values:
+- \em netOK: Network interface successfully configured.
+- \em netInvalidParameter: Invalid \a if_id parameter provided.
+- \em netWrongState: HTTP server is running and the interface cannot be changed.
+
+\b Code \b Example
+\code
+netHTTPs_Stop ();
+if (netHTTPs_SetInterface (NET_IF_CLASS_ETH | 0) == netOK) {
+  printf ("Interface bound successfully\n")
+  netHTTPs_Start ();
+}
+else {
+  printf ("Failed to bind Ethernet interface\n")
+}
+\endcode
+
+\note
+With auto-start enabled, the server listens on all network interfaces before this example is executed. Therefore, if isolation
+is required from the moment the application starts, auto-start must be disabled, and all services must be started manually
+by the user application.
 */
 
 /*=======0=========1=========2=========3=========4=========5=========6=========7=========8=========9=========0=========1====*/

@@ -60,6 +60,7 @@
 #define TCP_TYPE_KEEP_ALIVE 0x04        // Keep Alive enabled
 #define TCP_TYPE_MASK       0x07        // Bit-mask of type flags
 #define TCP_TYPE_SERVER     0x08        // Server mode active flag
+#define TCP_TYPE_IF_BOUND   0x10        // Interface bound to socket
 
 /* TCP Header format */
 typedef __PACKED_STRUCT net_tcp_header {
